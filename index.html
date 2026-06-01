@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaGo - Learn English & Korean</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght=400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                light: "#E5DBF9",
+                DEFAULT: "#6B4C9A",
+                dark: "#4A356A",
+                button: "#8A56DF",
+                text: "#1F1A3A",
+                muted: "#524B75",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Animasi Jalur Bendera Marquee Berjalan Terus Tanpa Berhenti */
+      .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        width: 100%;
+        background-color: #6b4c9a;
+        padding: 16px 0;
+        display: flex;
+      }
+      .marquee-content {
+        display: inline-flex;
+        animation: marquee 25s linear infinite;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Animasi Mengambang Halus Hanya untuk Maskot Atas, Card, dan Bawah */
+      @keyframes float-slow {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes float-delayed {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .animate-mascot-1 {
+        animation: float-slow 3.5s ease-in-out infinite;
+      }
+      .animate-mascot-2 {
+        animation: float-delayed 4s ease-in-out infinite;
+      }
+
+      /* Style Efek Garis Bawah Navigasi */
+      .nav-link {
+        position: relative;
+        padding-bottom: 8px;
+        transition: color 0.3s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #7c3aed; /* Violet 600 */
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 4px; /* Ketebalan garis */
+        bottom: 0;
+        left: 0;
+        background-color: #7c3aed;
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-brand-text bg-white antialiased">
+    <div class="bg-gradient-to-b from-brand-light via-[#F4EEFF] to-white overflow-hidden">
+      
+      <nav class="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
+        <div class="flex-1">
+          <img src="images/tulisan.png" alt="LinguaGo Logo" class="h-9" />
+        </div>
+        <div class="hidden md:flex justify-center space-x-12 text-[15px] font-medium">
+          <a href="#" onclick="switchActiveNav(this)" class="nav-link active transition-colors duration-200">Home</a>
+          <a href="#" onclick="switchActiveNav(this)" class="nav-link transition-colors duration-200">Feature</a>
+          <a href="#" onclick="switchActiveNav(this)" class="nav-link transition-colors duration-200">About</a>
+        </div>
+        <div class="flex-1 flex justify-end items-center space-x-6">
+          <a href="#" class="bg-brand-button text-white px-7 py-3 rounded-full text-[15px] font-medium hover:bg-purple-600 transition shadow-lg shadow-purple-200">Install APK</a>
+        </div>
+      </nav>
+
+      <div class="max-w-7xl mx-auto px-6 pt-12 pb-24 flex flex-col md:flex-row items-center relative">
+        <div class="md:w-[40%] z-10 pr-6">
+          <h1 class="text-[40px] md:text-[46px] lg:text-[52px] font-semibold text-brand-text leading-[1.15] mb-6 tracking-tight">
+            Learn English & <br />
+            Korean the <span class="text-brand-button">Fun Way</span>
+          </h1>
+          <p class="text-sm md:text-base text-brand-muted mb-10 max-w-[400px] leading-relaxed opacity-90 text-black" style="font-weight: 300;">
+            Gamified micro-lessons that keep you coming back every day. Build streaks, earn badges, and actually enjoy learning.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" class="bg-brand-button text-white px-8 py-3.5 rounded-full text-[15px] font-medium hover:bg-purple-600 transition shadow-lg shadow-purple-200">Try for free</a>
+            <a href="#" class="border-[1.5px] border-brand-button text-brand-button px-8 py-3.5 rounded-full text-[15px] font-medium hover:bg-brand-light/40 transition">Watch Demo</a>
+          </div>
+        </div>
+
+        <div class="md:w-[60%] relative mt-16 md:mt-0 flex justify-center lg:justify-end items-center">
+          <div class="relative w-[340px] sm:w-[400px] md:w-[460px] lg:w-[540px] xl:w-[580px] flex justify-center items-center">
+            <div class="absolute w-[120%] h-[120%] bg-purple-400 opacity-25 blur-[100px] rounded-full pointer-events-none z-0"></div>
+            <img src="images/iPhone 13.png" alt="iPhone 13 Mockup" class="w-full h-auto relative z-10 select-none pointer-events-none" />
+            <img src="images/happy.png" alt="Happy Mascot" class="absolute bottom-[8%] left-[-8%] w-[42%] z-20 drop-shadow-2xl animate-mascot-1" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee-content text-white font-medium text-xl flex items-center space-x-16 px-8 tracking-wide">
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-south-korea.svg" alt="" class="w-7 h-7" /><span>Korean</span></div>
+        <div class="flex items-center space-x-3"><img src="images/twemoji_flag-united-kingdom.svg" alt="" class="w-7 h-7" /><span>English</span></div>
+      </div>
+    </div>
+
+    <div class="bg-purple-50 py-28 px-6">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-5 flex justify-start">
+          <div class="bg-[#DDD1F9] text-[#6B4C9A] font-bold text-[13px] tracking-[0.15em] uppercase px-5 py-2.5 rounded-full inline-block">
+            Features
+          </div>
+        </div>
+        
+        <h2 class="text-4xl md:text-[42px] font-extrabold text-brand-text mb-6 max-w-[550px] leading-tight tracking-tight">
+          Everything you need to <span class="text-brand-button">actually stick with it</span>
+        </h2>
+        <p class="text-[17px] text-brand-muted mb-16 max-w-[550px] leading-relaxed">
+          Carefully designed systems that make learning addictive — in the best way.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <div class="bg-[#F8F4FF] rounded-[32px] p-8 relative overflow-hidden h-[490px] transition-transform hover:-translate-y-1 border border-purple-100/50 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-[22px] mb-3 text-brand-text">Course</h3>
+              <p class="text-[15px] text-brand-muted mb-6 leading-relaxed pr-4">Learn Korean and English step by step with easy lessons, videos, and learning materials.</p>
+            </div>
+            
+            <div class="absolute bottom-0 left-6 right-6 top-[160px] bg-white rounded-t-[28px] shadow-2xl border border-purple-100 p-4 flex flex-col gap-3 overflow-hidden">
+              <div class="flex items-center gap-2 text-xs font-semibold text-gray-500">
+                <span class="cursor-pointer">&lt;</span>
+                <span class="bg-purple-200 text-purple-700 px-2 py-0.5 rounded text-[10px]">Lesson 1</span>
+                <span class="text-gray-800 text-[11px] font-bold">Introduction to Hangul</span>
+              </div>
+              
+              <div class="relative w-full aspect-[16/10] bg-gray-100 rounded-xl overflow-hidden border border-gray-100 group">
+                <img src="images/Screenshot 2026-05-11 204855 1.png" alt="Hangul Video Lesson" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/5 flex items-center justify-center">
+                  <div class="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-purple-600 shadow-md transform group-hover:scale-105 transition pl-0.5 text-xs">▶</div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between items-center">
+                  <h4 class="font-extrabold text-[14px] text-gray-900">Hangul concept</h4>
+                  <span class="text-gray-400 cursor-pointer text-sm">🔖</span>
+                </div>
+                <p class="text-[11px] text-gray-500 leading-normal line-clamp-2">Understand how the Hangul writing system works and how to read simple characters.</p>
+              </div>
+              
+              <div class="flex items-center gap-3 text-[10px] font-bold text-gray-500 mt-auto pb-1 border-t border-gray-50 pt-2">
+                <img src="images/Frame 1000001716.svg" alt="">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#E5ECE9] rounded-[32px] p-8 relative overflow-hidden h-[490px] transition-transform hover:-translate-y-1 border border-emerald-100/50 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-[22px] mb-3 text-brand-text">Quiz</h3>
+              <p class="text-[15px] text-brand-muted mb-6 leading-relaxed pr-4">Practice your Korean and English skills through interactive quizzes, listening practice, and reading challenges.</p>
+            </div>
+            
+            <div class="absolute bottom-0 left-6 right-6 top-[160px] bg-white rounded-t-[28px] shadow-2xl border border-emerald-50 p-4 flex flex-col gap-3 overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="text-gray-400 text-sm cursor-pointer">&lt;</span>
+                <div class="flex-1 mx-3 h-2 bg-gray-100 rounded-full relative">
+                  <div class="h-full w-2/3 bg-purple-500 rounded-full"></div>
+                  <div class="absolute right-[33%] -top-1 text-[10px]">⭐</div>
+                </div>
+                <div class="text-red-500 text-xs font-bold flex items-center gap-0.5">❤️ 5</div>
+              </div>
+              
+              <div class="text-[12px] font-bold text-gray-800 text-center">What is the name of the :</div>
+              
+              <div class="relative flex-1 min-h-[95px] flex items-center justify-center p-1">
+                <img src="images/Group 36726.svg" alt="Quiz Illustration" class="max-h-full max-w-full object-contain" />
+              </div>
+              
+              <div class="grid grid-cols-2 gap-2 pb-1">
+                <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 text-[10px] font-bold py-2 px-2 rounded-xl border-b-2 border-gray-200">Hiragana</button>
+                <button class="bg-[#FF6B6B] text-white text-[10px] font-bold py-2 px-2 rounded-xl border-b-2 border-red-600">Hangul-eo</button>
+                <button class="bg-[#00D084] text-white text-[10px] font-bold py-2 px-2 rounded-xl border-b-2 border-emerald-600">Hangul</button>
+                <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 text-[10px] font-bold py-2 px-2 rounded-xl border-b-2 border-gray-200">Hanguk</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#FFFBF0] rounded-[32px] p-8 relative overflow-hidden h-[490px] transition-transform hover:-translate-y-1 border border-amber-100/50 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-[22px] mb-3 text-brand-text">Fun Fact</h3>
+              <p class="text-[15px] text-brand-muted mb-6 leading-relaxed pr-4">Explore fun and interesting facts about languages, culture, K-pop, and everyday life around the world.</p>
+            </div>
+            
+            <div class="absolute bottom-0 left-6 right-6 top-[160px] bg-[#FFFDF6] rounded-t-[28px] pt-4 px-4 shadow-2xl border border-amber-100 flex flex-col overflow-hidden">
+              <div class="text-[11px] font-bold text-amber-800 text-center mb-3">Lets learn interesting things about korea ✨</div>
+              
+              <div class="flex-1 bg-white rounded-t-[20px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-x border-gray-100 p-4 flex flex-col gap-3 items-center text-center overflow-hidden">
+                
+                <div class="w-14 h-14 bg-amber-50 rounded-full overflow-hidden border border-amber-200 flex items-center justify-center p-1">
+                  <img src="MASUKKAN_URL_FOTO_RAJA_DISINI.png" alt="King Sejong" class="w-full h-full object-contain" />
+                </div>
+                
+                <div class="flex flex-col gap-1.5">
+                  <h4 class="font-extrabold text-[13px] text-gray-900 leading-tight">Hangul Was Created by a King!</h4>
+                  <p class="text-[10px] text-gray-600 leading-relaxed max-w-[180px] mx-auto">
+                    Hangul was created by King Sejong in 1443 to help ordinary people read and write more easily. Before Hangul, Korean people used difficult Chinese characters.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center py-24 bg-purple-50 border-t border-gray-50">
+      <h2 class="text-[34px] font-bold text-brand-text mb-16">Simple steps for a better you</h2>
+      <div class="flex flex-col md:flex-row justify-center items-start md:items-center gap-8 md:gap-16 max-w-5xl mx-auto px-6">
+        
+        <div class="text-center max-w-[240px] mx-auto">
+          <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center text-3xl mb-6 mx-auto shadow-sm border border-blue-100">
+            <img src="images/Frame 37151.png" alt="Step 1 Icon" />
+          </div>
+          <h4 class="font-bold text-[17px] mb-3 flex items-center justify-center gap-2 text-brand-text">
+            <span class="text-grey-500 bg-grey w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+            Choose your language
+          </h4>
+          <p class="text-[14px] text-brand-muted leading-relaxed">Pick Korean or English and start your learning journey step by step.</p>
+        </div>
+        
+        <div class="hidden md:block w-24 h-px border-t-[2px] border-dashed border-gray-200 mt-[-60px]"></div>
+        
+        <div class="text-center max-w-[240px] mx-auto">
+          <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center text-3xl mb-6 mx-auto shadow-sm border border-pink-100">
+            <img class="w-14" src="images/Frame 1000001921.png" alt="Step 2 Icon" />
+          </div>
+          <h4 class="font-bold text-[17px] mb-3 flex items-center justify-center gap-2 text-brand-text">
+            <span class="text-pink-500 bg-pink-100 w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+            Complete Lessons
+          </h4>
+          <p class="text-[14px] text-brand-muted leading-relaxed">Learn through simple materials, fun exercises, and interactive quizzes.</p>
+        </div>
+        
+        <div class="hidden md:block w-24 h-px border-t-[2px] border-dashed border-gray-200 mt-[-60px]"></div>
+        
+        <div class="text-center max-w-[240px] mx-auto">
+          <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center text-3xl mb-6 mx-auto shadow-sm border border-yellow-100">
+            <img class="w-14" src="images/Frame 37230.png" alt="Step 3 Icon" />
+          </div>
+          <h4 class="font-bold text-[17px] mb-3 flex items-center justify-center gap-2 text-brand-text">
+            <span class="text-yellow-500 bg-yellow-50 w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+            Earn rewards
+          </h4>
+          <p class="text-[14px] text-brand-muted leading-relaxed">Complete daily tasks, keep your streak, and unlock exciting rewards.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="pt-28 pb-20 bg-purple-50 from-white to-[#F9F6FE] text-center overflow-hidden">
+      <h2 class="text-[34px] font-bold text-brand-text mb-4">Designed to make productivity enjoyable</h2>
+      <p class="text-[17px] text-brand-muted mb-20 max-w-[500px] mx-auto leading-relaxed">Designed with care for both iOS and Android. Clean, fast, and delightful to use.</p>
+
+      <div class="flex justify-center items-end gap-6 md:gap-12 mt-10 px-6 max-w-6xl mx-auto">
+        
+        <div class="hidden md:flex flex-col items-center relative transform translate-y-6">
+          <div class="w-[250px] opacity-90">
+            <img src="images/1.png" alt="Leaderboard Screen" class="w-full h-auto object-contain" />
+          </div>
+          <div class="w-[220px] h-[20px] bg-purple-900/15 blur-md rounded-full absolute top-[100%] left-1/2 -translate-x-1/2 mt-2 pointer-events-none"></div>
+        </div>
+
+        <div class="flex flex-col items-center relative z-10">
+          <div class="w-[290px]">
+            <img src="images/2.png" alt="Main App Screen" class="w-full h-auto object-contain" />
+          </div>
+          <div class="w-[260px] h-[24px] bg-purple-900/20 blur-lg rounded-full absolute top-[100%] left-1/2 -translate-x-1/2 mt-2 pointer-events-none"></div>
+        </div>
+
+        <div class="hidden md:flex flex-col items-center relative transform translate-y-6">
+          <div class="w-[250px] opacity-90">
+            <img src="images/3.png" alt="Streak Screen" class="w-full h-auto object-contain" />
+          </div>
+          <div class="w-[220px] h-[20px] bg-purple-900/15 blur-md rounded-full absolute top-[100%] left-1/2 -translate-x-1/2 mt-2 pointer-events-none"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="px-6 py-24 bg-purple-50">
+      <h2 class="text-[34px] font-bold text-center text-brand-text mb-16">Review from User</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        
+        <div class="bg-white border border-purple-100/60 shadow-[0_4px_25px_-5px_rgba(107,76,154,0.04)] rounded-[24px] p-8">
+          <div class="flex items-center space-x-4 mb-5">
+            <div class="w-12 h-12 bg-purple-100 rounded-full overflow-hidden"><img src="images/image 306.png" alt="" class="w-full h-full object-cover" /></div>
+            <div>
+              <h4 class="font-bold text-[16px] text-gray-900">Uwon</h4>
+              <p class="text-[13px] text-gray-400">Student</p>
+            </div>
+          </div>
+          <div class="flex space-x-1 mb-4">
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="text-[15px] text-brand-muted leading-relaxed">“I love how this app combines learning and fun together. The courses are easy to understand, the fun facts are interesting, and competing with friends on the leaderboard makes everything more exciting!”</p>
+        </div>
+
+        <div class="bg-white border border-purple-100/60 shadow-[0_4px_25px_-5px_rgba(107,76,154,0.04)] rounded-[24px] p-8">
+          <div class="flex items-center space-x-4 mb-5">
+            <div class="w-12 h-12 bg-purple-100 rounded-full overflow-hidden"><img src="images/image 307.png" alt="" class="w-full h-full object-cover" /></div>
+            <div>
+              <h4 class="font-bold text-[16px] text-gray-900">Wonhee</h4>
+              <p class="text-[13px] text-gray-400">Graphic Designer</p>
+            </div>
+          </div>
+          <div class="flex space-x-1 mb-4">
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="text-[15px] text-brand-muted leading-relaxed">“The design is super cute and beginner friendly. I enjoy collecting badges after finishing lessons, and the listening activities really help me improve my pronunciation and understanding!”</p>
+        </div>
+
+        <div class="bg-white border border-purple-100/60 shadow-[0_4px_25px_-5px_rgba(107,76,154,0.04)] rounded-[24px] p-8">
+          <div class="flex items-center space-x-4 mb-5">
+            <div class="w-12 h-12 bg-purple-100 rounded-full overflow-hidden"><img src="images/image 305.png" alt="" class="w-full h-full object-cover" /></div>
+            <div>
+              <h4 class="font-bold text-[16px] text-gray-900">Nunuu</h4>
+              <p class="text-[13px] text-gray-400">Artis</p>
+            </div>
+          </div>
+          <div class="flex space-x-1 mb-4">
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#FFB800] text-[#FFB800]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg class="w-[18px] h-[18px] fill-[#E2E8F0] text-[#E2E8F0]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="text-[15px] text-brand-muted leading-relaxed">“This app helps me learn English and Korean in a fun way. I really like the listening practice and quizzes because they make studying feel less boring. The streak feature also motivates me to open the app every day!”</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-brand-light overflow-hidden relative border-b border-purple-100/30">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative min-h-[380px] md:min-h-[440px]">
+        <div class="md:w-[55%] z-10 py-12 md:py-20 text-left">
+          <h2 class="text-[36px] md:text-[40px] font-bold text-brand-text mb-5 tracking-tight leading-tight flex items-center gap-3 flex-wrap">
+            Start Learning with
+            <span class="inline-flex items-center"><img src="images/tulisan.png" alt="LinguaGo Logo" class="h-8 md:h-11" /></span>
+          </h2>
+          <p class="text-base md:text-[17px] text-brand-muted mb-10 max-w-[480px] leading-relaxed opacity-95">Join 2.4 million learners building language habits that actually stick. Free forever, no credit card required.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" class="bg-brand-button text-white px-9 py-4 rounded-full text-[15px] font-medium hover:bg-purple-600 transition shadow-lg shadow-purple-300">Try for free</a>
+            <a href="#" class="border-[1.5px] border-brand-button text-brand-button px-9 py-4 rounded-full text-[15px] font-medium hover:bg-white/40 transition">Download App</a>
+          </div>
+        </div>
+        <div class="md:w-[45%] w-full flex justify-end items-end self-end md:absolute md:right-0 md:bottom-0 z-0 select-none pointer-events-none">
+          <img src="images/confused.png" alt="Determined Mascot" class="w-76 sm:w-85 md:w-[490px] lg:w-[540px] xl:w-[580px] object-contain object-bottom block mt-6 md:mt-0 drop-shadow-[0_15px_30px_rgba(0,0,0,0.1)] translate-y-[2px] animate-mascot-1" />
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-[#FCFAFF] pt-24 pb-10 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 pr-4">
+          <img src="images/tulisan.png" alt="LinguaGo Logo" class="h-8 mb-8" />
+          <p class="text-[14px] text-brand-muted mb-8 leading-relaxed">A new way to learn languages with bite-sized lessons, interactive quizzes, and daily goals.</p>
+          <img src="images/Frame 1000001768.png" alt="Social Media Icons" class="h-6 opacity-80 hover:opacity-100 transition cursor-pointer" />
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-brand-text mb-6">Product</h4>
+          <ul class="space-y-4 text-[15px] text-brand-muted">
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Features</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Pricing</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Apps</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-brand-text mb-6">Company</h4>
+          <ul class="space-y-4 text-[15px] text-brand-muted">
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">About</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Blog</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Careers</a></li>
+            <li><a href="#" class="hover:text-brand-DEFAULT transition">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-brand-text mb-6">Stay up to date</h4>
+          <p class="text-[14px] text-brand-muted mb-5 leading-relaxed">Subscribe to our newsletter to get the latest updates and tips.</p>
+          <div class="flex shadow-sm rounded-xl overflow-hidden">
+            <input type="email" placeholder="Enter your email" class="px-5 py-3.5 text-[14px] bg-white border border-gray-200 border-r-0 focus:outline-none focus:border-brand-DEFAULT w-full" />
+            <button class="bg-brand-button text-white px-5 py-3.5 text-[15px] font-medium hover:bg-purple-600 transition">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto border-t border-purple-100/60 pt-8 flex flex-col md:flex-row justify-between items-center text-[14px] text-gray-400">
+        <p>© 2026 LinguaGo Inc. All rights reserved.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-gray-700 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-700 transition">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function switchActiveNav(element) {
+        const links = document.querySelectorAll(".nav-link");
+        links.forEach((link) => link.classList.remove("active"));
+        element.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
